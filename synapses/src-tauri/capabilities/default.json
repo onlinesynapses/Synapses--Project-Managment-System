@@ -1,0 +1,87 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for Synapses",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "shell:allow-open",
+    "shell:allow-execute",
+    "shell:allow-kill",
+    "shell:allow-spawn",
+    "dialog:allow-open",
+    "dialog:allow-save",
+    "dialog:allow-ask",
+    "dialog:allow-message",
+    "fs:allow-read-dir",
+    "fs:allow-read-file",
+    "fs:allow-write-file",
+    "fs:allow-read-meta",
+    "fs:allow-copy-file",
+    "fs:allow-remove",
+    "fs:allow-rename",
+    "fs:allow-mkdir",
+    "fs:allow-exists",
+    "fs:scope-appdata",
+    "fs:scope-home",
+    "sql:default",
+    "sql:allow-load",
+    "sql:allow-execute",
+    "sql:allow-select",
+    "sql:allow-close",
+    "notification:default",
+    "os:default",
+    "process:default"
+  ],
+  "shell": {
+    "scope": [
+      {
+        "name": "git",
+        "cmd": "git",
+        "args": true
+      },
+      {
+        "name": "podman",
+        "cmd": "podman",
+        "args": true
+      },
+      {
+        "name": "docker",
+        "cmd": "docker",
+        "args": true
+      },
+      {
+        "name": "sh",
+        "cmd": "sh",
+        "args": [
+          "-c",
+          {
+            "validator": ".*"
+          }
+        ]
+      },
+      {
+        "name": "cmd",
+        "cmd": "cmd",
+        "args": [
+          "/C",
+          {
+            "validator": ".*"
+          }
+        ]
+      },
+      {
+        "name": "powershell",
+        "cmd": "powershell",
+        "args": [
+          "-Command",
+          {
+            "validator": ".*"
+          }
+        ]
+      }
+    ]
+  }
+}
